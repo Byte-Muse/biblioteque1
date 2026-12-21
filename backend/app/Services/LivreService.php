@@ -16,4 +16,9 @@ class LivreService
     {
         return Livre::find($id);   //returns null if not found
     }
+
+    public function delete(Livre $livre): void
+    {
+        $livre->delete();
+    }
 }
