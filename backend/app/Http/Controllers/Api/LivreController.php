@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\LivreResource;
-use App\Services\LivreService;
 use App\Http\Requests\StoreLivreRequest;
 use App\Http\Requests\UpdateLivreRequest;
+use App\Http\Resources\LivreResource;
+use App\Services\LivreService;
 
 class LivreController extends Controller
 {
@@ -47,6 +47,19 @@ class LivreController extends Controller
 
         $livre = $this->service->update($livre, $request->validated());
 
-        return new LivreResource($livre);                                           // 200 OK
+        return new LivreResource($livre); // 200 OK
     }
+
+    public function destroy(int $id)
+    {
+        $livre = $this->service->getById($id);
+
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable'], 404);
+        }
+
+        $this->service->delete($livre);
+
+        return response()->json(['message' => 'Livre supprimé avec succès'], 200);
     }
+}

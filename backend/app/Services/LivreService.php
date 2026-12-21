@@ -14,7 +14,7 @@ class LivreService
 
     public function getById(int $id): ?Livre
     {
-        return Livre::find($id);   //returns null if not found
+        return Livre::find($id);   // returns null if not found
     }
 
     public function create(array $data): Livre
@@ -24,7 +24,13 @@ class LivreService
 
     public function update(Livre $livre, array $data): Livre
     {
-        $livre->update($data);                                             // only the keys present in $data are gonna be changed
-        return $livre->fresh();                                             //reload the real values from the db
+        $livre->update($data);     // only the keys present in $data are changed
+
+        return $livre->fresh();    // reload the real values from the database
+    }
+
+    public function delete(Livre $livre): void
+    {
+        $livre->delete();
     }
 }
