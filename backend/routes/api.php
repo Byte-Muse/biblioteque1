@@ -1,6 +1,6 @@
 <?php
-use App\Http\Controllers\Api\LivreController;
 
+use App\Http\Controllers\Api\LivreController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
